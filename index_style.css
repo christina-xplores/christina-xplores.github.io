@@ -57,6 +57,11 @@ section { padding: clamp(48px, 7vw, 88px) 0; }
 .back .btn-flip { border-color: #fff !important; }
 .btn-flip:hover { background: #0B4A80 !important; }
 
+/* Fully hide the side that is turned away, so screenshots and older browsers never show it backwards */
+.face { transition: visibility 0s; }
+.back, .flipped .front { visibility: hidden; transition-delay: .6s; }
+.flipped .back { visibility: visible; transition-delay: 0s; }
+
 .tools { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .tools li { background: #fff; font-weight: 600; font-size: 15px; padding: 5px 12px; border-radius: 4px; }
 
