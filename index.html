@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Christina Yute portfolio</title>
-    <meta name="claude:search" content="A one-page portfolio website for Christina Paula Yute, a BSIT student, UI/UX designer and project manager. It shows her projects, skills, certificates that open larger when clicked, education and contact details. Navy and sky blue with a large portrait at the top. Also called a personal site or resume website.">
+    <meta name="claude:search" content="A one-page portfolio website for Christina Paula Yute, a BSIT student, UI/UX designer and project manager. It shows an about section, a featured client project with its Figma process, more projects as flip cards with a team or solo filter, skills, strengths, education and experience, certificates that open larger when clicked, and contact details. Navy and sky blue with a large portrait at the top. Also called a personal site or resume website.">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Christina Paula Yute, BSIT student in Davao looking for part-time work or an internship in UI/UX design or project coordination.">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="index_style.css">
 </head>
 <body>
+<a class="skip" href="#projects">Skip to projects</a>
 
 <!-- Navigation -->
 <nav class="navbar navbar-expand-lg navbar-dark fixed-top" aria-label="Main">
@@ -22,10 +23,12 @@
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
                 <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
                 <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
-                <li class="nav-item"><a class="nav-link" href="#certifications">Certificates</a></li>
+                <li class="nav-item"><a class="nav-link" href="#strengths">Strengths</a></li>
                 <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+                <li class="nav-item"><a class="nav-link" href="#certifications">Certificates</a></li>
                 <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
             </ul>
         </div>
@@ -52,107 +55,131 @@
 </header>
 
 <main>
+<!-- About -->
+<section id="about" class="tint">
+    <div class="container">
+        <div class="row gy-4 gx-lg-5">
+            <div class="col-lg-7">
+                <h2>About me</h2>
+                <p>In team projects, I usually take the project manager and designer roles. I talk to the client, plan the screens and keep the work organized.</p>
+                <p>I also build on my own. My first solo web application handles bookings, repair tasks and billing for a vehicle repair shop.</p>
+            </div>
+            <div class="col-lg-5">
+                <dl class="facts">
+                    <div><dt>Focus</dt><dd>Web development, programming fundamentals and information security</dd></div>
+                    <div><dt>Languages</dt><dd>English, Filipino and Cebuano</dd></div>
+                    <div><dt>Looking for</dt><dd>Part-time work or an internship</dd></div>
+                </dl>
+            </div>
+        </div>
+    </div>
+</section>
+
 <!-- Projects -->
 <section id="projects">
     <div class="container">
         <h2>Projects</h2>
-        <div class="row g-4 justify-content-center">
-            <div class="col-lg-6">
-                <article class="flip">
-                    <div class="flip-inner">
-                        <!-- Front: the story -->
-                        <div class="face front">
-                            <h3>Junior’s Laundry Cafe POS and Inventory System</h3>
-                            <dl>
-                            <dt>What it is</dt><dd>A web system for a real laundry and café shop in Davao City, made by our team of three. It handles sales, laundry orders, stock and finance reports.</dd>
-                            <dt>The problem</dt><dd>Orders were written in notebooks and stock was checked by eye, so supplies sometimes ran out.</dd>
-                            <dt>What I did</dt><dd>I was the project manager and UI/UX designer. I interviewed the client, designed the screens in Figma, built the frontend and trained the staff.</dd>
-                            <dt>The result</dt><dd>The owner accepted the live system in December 2026, after all 34 items on the acceptance checklist passed.</dd>
-                            <dt>What I learned</dt><dd>Client needs change during a project, so tests and documents have to change with them.</dd>
-                            </dl>
-                            <ul class="tools"><li>Laravel</li><li>MySQL</li><li>Tailwind CSS</li><li>Alpine.js</li><li>Figma</li></ul>
-                            <button type="button" class="btn btn-flip">See the pictures</button>
-                        </div>
-                        <!-- Back: the pictures -->
-                        <div class="face back" inert>
-                            <button type="button" class="zoom" data-img="images/Laundry_Cafe_POS.png" data-title="Point of sale screen with café menu items on the left and the current order, discount and payment on the right"><img src="images/Laundry_Cafe_POS.png" width="1366" height="840" alt="Point of sale screen with café menu items on the left and the current order, discount and payment on the right"></button>
-                            <button type="button" class="zoom" data-img="images/Laundry_Cafe_Dashboard.png" data-title="Owner dashboard with revenue, expenses, a low stock alert and a sales chart"><img src="images/Laundry_Cafe_Dashboard.png" width="1366" height="840" alt="Owner dashboard with revenue, expenses, a low stock alert and a sales chart"></button>
-                            <button type="button" class="btn btn-flip">Back to details</button>
-                        </div>
-                    </div>
-                </article>
+        <div class="filters" role="group" aria-label="Filter projects">
+            <button type="button" id="show-all" data-show="all" aria-pressed="true">All projects</button>
+            <button type="button" id="show-team" data-show="team" aria-pressed="false">Team</button>
+            <button type="button" id="show-solo" data-show="solo" aria-pressed="false">Solo</button>
+        </div>
+        <!-- Main project -->
+        <article class="feature" data-type="team">
+            <div class="row gy-4 gx-lg-5 align-items-center">
+                <div class="col-lg-7"><div class="laptop"><button type="button" class="zoom" data-img="images/Laundry_Cafe_POS.png" data-title="Laundry Cafe point of sale screen"><img src="images/Laundry_Cafe_POS.png" width="1366" height="840" alt="Laundry Cafe point of sale screen" loading="lazy"></button></div></div>
+                <div class="col-lg-5">
+                    <p class="live">Live system for a real client</p>
+                    <h3>Junior’s Laundry Cafe POS and Inventory System</h3>
+                    <p>A web system for a laundry and café shop in Davao City. It replaced notebooks for sales, laundry orders and stock.</p>
+                    <dl>
+                        <dt>My part</dt><dd>Project manager and UI/UX designer in a team of three. I interviewed the client, designed the screens, built the frontend and trained the staff.</dd>
+                        <dt>The result</dt><dd>The owner accepted it in December 2026, after all 34 checklist items passed.</dd>
+                        <dt>What I learned</dt><dd>Client needs change, so tests and documents have to change with them.</dd>
+                    </dl>
+                    <ul class="tools"><li>Laravel</li><li>MySQL</li><li>Tailwind CSS</li><li>Alpine.js</li><li>Figma</li></ul>
+                </div>
             </div>
-            <div class="col-lg-6">
+            <h4>From Figma to the live screen</h4>
+            <ol class="process">
+                <li><button type="button" class="zoom" data-img="images/Laundry_Figma_Style.png" data-title="Laundry Cafe logo and color palette in Figma"><img src="images/Laundry_Figma_Style.png" width="1800" height="1200" alt="Laundry Cafe logo and color palette in Figma" loading="lazy"></button><span><b>Style</b> Working from the shop’s logo to a color palette</span></li>
+                <li><button type="button" class="zoom" data-img="images/Laundry_Figma_POS.png" data-title="Point of sale wireframe in Figma"><img src="images/Laundry_Figma_POS.png" width="1800" height="1200" alt="Point of sale wireframe in Figma" loading="lazy"></button><span><b>Wireframe</b> Planning the sales screen</span></li>
+                <li><button type="button" class="zoom" data-img="images/Laundry_Cafe_Dashboard.png" data-title="Laundry Cafe owner dashboard"><img src="images/Laundry_Cafe_Dashboard.png" width="1366" height="840" alt="Laundry Cafe owner dashboard" loading="lazy"></button><span><b>Live system</b> The finished owner dashboard</span></li>
+            </ol>
+        </article>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-xl-4" data-type="solo">
                 <article class="flip">
                     <div class="flip-inner">
-                        <!-- Front: the story -->
+                        <!-- Front: the picture -->
                         <div class="face front">
+                            <div class="laptop"><button type="button" class="zoom" data-img="images/Vehicle_Reports.png" data-title="Vehicle system reports page"><img src="images/Vehicle_Reports.png" width="1918" height="911" alt="Vehicle system reports page" loading="lazy"></button></div>
                             <h3>CPAMA Vehicle Maintenance System</h3>
-                            <dl>
-                            <dt>What it is</dt><dd>A web system for a vehicle repair shop, covering bookings, repair tasks, billing and reports. This was a solo academic project, with no real client.</dd>
-                            <dt>The problem</dt><dd>Shops that keep records on paper lose time and information, and customers can’t easily see their car’s service history.</dd>
-                            <dt>What I did</dt><dd>I designed and built the whole system on my own. It was my first web application made solo.</dd>
-                            <dt>The result</dt><dd>A working online system with separate pages for admins, senior mechanics, mechanics and customers. Confirming a booking creates the repair task automatically.</dd>
-                            <dt>What I learned</dt><dd>Building alone taught me how design, database and code fit together.</dd>
-                            </dl>
-                            <ul class="tools"><li>Laravel</li><li>MySQL</li><li>Blade</li><li>Chart.js</li><li>Render</li><li>Clever Cloud</li></ul>
-                            <button type="button" class="btn btn-flip">See the pictures</button>
+                            <p>A web system for a vehicle repair shop. My first web application made solo.</p>
+                            <ul class="tools"><li>Laravel</li><li>MySQL</li><li>Chart.js</li><li>Figma</li><li>Render</li><li>Clever Cloud</li></ul>
+                            <button type="button" class="btn btn-flip">Read the story</button>
                         </div>
-                        <!-- Back: the pictures -->
+                        <!-- Back: the story -->
                         <div class="face back" inert>
-                            <button type="button" class="zoom" data-img="images/Vehicle_Reports.png" data-title="Reports page with appointment totals, revenue and a monthly chart"><img src="images/Vehicle_Reports.png" width="1918" height="911" alt="Reports page with appointment totals, revenue and a monthly chart"></button>
-                            <button type="button" class="zoom" data-img="images/Vehicle_Appointments.png" data-title="Appointments page with customers, vehicles, services and status"><img src="images/Vehicle_Appointments.png" width="1918" height="908" alt="Appointments page with customers, vehicles, services and status"></button>
-                            <button type="button" class="btn btn-flip">Back to details</button>
+                            <dl>
+                                <dt>The problem</dt><dd>Paper records waste time, and customers can’t easily see their car’s service history.</dd>
+                                <dt>My part</dt><dd>Everything, from the Figma wireframes to the online system. A solo academic project with no real client.</dd>
+                                <dt>The result</dt><dd>A working system for four user roles. Confirming a booking creates the repair task automatically.</dd>
+                                <dt>What I learned</dt><dd>How design, database and code fit together.</dd>
+                            </dl>
+                            <div class="thumbs"><button type="button" class="zoom thumb" data-img="images/Vehicle_Figma.png" data-title="Vehicle system dashboard designed in Figma"><img src="images/Vehicle_Figma.png" width="1800" height="1280" alt="Vehicle system dashboard designed in Figma" loading="lazy"></button><button type="button" class="zoom thumb" data-img="images/Vehicle_Appointments.png" data-title="Vehicle system appointments page"><img src="images/Vehicle_Appointments.png" width="1918" height="908" alt="Vehicle system appointments page" loading="lazy"></button></div>
+                            <button type="button" class="btn btn-flip">Back to picture</button>
                         </div>
                     </div>
                 </article>
             </div>
-            <div class="col-lg-6">
+            <div class="col-md-6 col-xl-4" data-type="team">
                 <article class="flip">
                     <div class="flip-inner">
-                        <!-- Front: the story -->
+                        <!-- Front: the picture -->
                         <div class="face front">
+                            <div class="laptop"><button type="button" class="zoom" data-img="images/Cafe_System_POS.png" data-title="Café system point of sale screen"><img src="images/Cafe_System_POS.png" width="1640" height="915" alt="Café system point of sale screen" loading="lazy"></button></div>
                             <h3>Café POS and Inventory System</h3>
-                            <dl>
-                            <dt>What it is</dt><dd>A web system designed for a café in Davao City, made by our team of three. It covers orders, the kitchen queue, payments, stock and reports.</dd>
-                            <dt>The problem</dt><dd>Staff wrote orders in notebooks and told the kitchen by voice, which caused delays and mix-ups. Counting stock took up to two hours a night.</dd>
-                            <dt>What I did</dt><dd>I was the project manager and UI designer. I led the team, designed the screens and handled communication with the client.</dd>
-                            <dt>The result</dt><dd>Five peer testers gave it an average usability score of 77, above the usual benchmark of 68.</dd>
-                            <dt>What I learned</dt><dd>Listen to teammates who think differently, and study how a business really works before designing for it.</dd>
-                            </dl>
-                            <ul class="tools"><li>Laravel</li><li>MySQL</li><li>JavaScript</li></ul>
-                            <button type="button" class="btn btn-flip">See the pictures</button>
+                            <p>A web system designed for a café in Davao City, covering orders, the kitchen queue and stock.</p>
+                            <ul class="tools"><li>Laravel</li><li>MySQL</li><li>JavaScript</li><li>Figma</li></ul>
+                            <button type="button" class="btn btn-flip">Read the story</button>
                         </div>
-                        <!-- Back: the pictures -->
+                        <!-- Back: the story -->
                         <div class="face back" inert>
-                            <button type="button" class="zoom" data-img="images/Cafe_System_POS.png" data-title="Point of sale screen with menu items and the current order"><img src="images/Cafe_System_POS.png" width="1640" height="915" alt="Point of sale screen with menu items and the current order"></button>
-                            <button type="button" class="zoom" data-img="images/Cafe_System_Kitchen.png" data-title="Kitchen screen with orders sorted into pending, preparing and ready"><img src="images/Cafe_System_Kitchen.png" width="1815" height="1000" alt="Kitchen screen with orders sorted into pending, preparing and ready"></button>
-                            <button type="button" class="btn btn-flip">Back to details</button>
+                            <dl>
+                                <dt>The problem</dt><dd>Orders were passed to the kitchen by voice, and counting stock took up to two hours a night.</dd>
+                                <dt>My part</dt><dd>Project manager and UI designer in a team of three.</dd>
+                                <dt>The result</dt><dd>Five peer testers gave it an average usability score of 77, above the usual benchmark of 68.</dd>
+                                <dt>What I learned</dt><dd>Listen to teammates who think differently, and study how a business works first.</dd>
+                            </dl>
+                            <div class="thumbs"><button type="button" class="zoom thumb" data-img="images/Cafe_System_Kitchen.png" data-title="Café system kitchen orders screen"><img src="images/Cafe_System_Kitchen.png" width="1815" height="1000" alt="Café system kitchen orders screen" loading="lazy"></button></div>
+                            <button type="button" class="btn btn-flip">Back to picture</button>
                         </div>
                     </div>
                 </article>
             </div>
-            <div class="col-lg-6">
+            <div class="col-md-6 col-xl-4" data-type="solo">
                 <article class="flip">
                     <div class="flip-inner">
-                        <!-- Front: the story -->
+                        <!-- Front: the picture -->
                         <div class="face front">
+                            <div class="laptop"><button type="button" class="zoom" data-img="images/Car_rental_booking.png" data-title="Car rental booking form"><img src="images/Car_rental_booking.png" width="1372" height="971" alt="Car rental booking form" loading="lazy"></button></div>
                             <h3>CPAMA Car Rental and Services</h3>
-                            <dl>
-                            <dt>What it is</dt><dd>A desktop app design for a car rental business. This was a solo academic project, with no real client.</dd>
-                            <dt>The problem</dt><dd>Many rental shops still handle bookings, repairs and billing by hand, which is slow and leads to mistakes.</dd>
-                            <dt>What I did</dt><dd>I planned the use cases and database, then designed separate screens for staff and admins, covering bookings, maintenance, inventory and reports.</dd>
-                            <dt>The result</dt><dd>A full design with 14 screens and pop-ups for staff and admins, plus a database plan.</dd>
-                            <dt>What I learned</dt><dd>Staff and admins need different screens, because they do different jobs.</dd>
-                            </dl>
-                            <ul class="tools"><li>Python</li><li>PyQt6</li><li>Qt Designer</li><li>MySQL</li></ul>
-                            <button type="button" class="btn btn-flip">See the pictures</button>
+                            <p>A desktop app design for a car rental business, with separate staff and admin screens.</p>
+                            <ul class="tools"><li>Python</li><li>PyQt6</li><li>Qt Designer</li><li>MySQL</li><li>Figma</li></ul>
+                            <button type="button" class="btn btn-flip">Read the story</button>
                         </div>
-                        <!-- Back: the pictures -->
+                        <!-- Back: the story -->
                         <div class="face back" inert>
-                            <button type="button" class="zoom" data-img="images/Car_rental_services.png" data-title="Login window of the CPAMA Car Rental and Service app"><img src="images/Car_rental_services.png" width="703" height="599" alt="Login window of the CPAMA Car Rental and Service app"></button>
-                            <button type="button" class="zoom" data-img="images/Car_rental_booking.png" data-title="Staff booking form with customer details, payment method and receipt"><img src="images/Car_rental_booking.png" width="1372" height="971" alt="Staff booking form with customer details, payment method and receipt"></button>
-                            <button type="button" class="btn btn-flip">Back to details</button>
+                            <dl>
+                                <dt>The problem</dt><dd>Handling bookings, repairs and billing by hand is slow and leads to mistakes.</dd>
+                                <dt>My part</dt><dd>The use cases, database plan and every screen. A solo academic project with no real client.</dd>
+                                <dt>The result</dt><dd>A full design with 14 screens and pop-ups.</dd>
+                                <dt>What I learned</dt><dd>Staff and admins need different screens, because they do different jobs.</dd>
+                            </dl>
+                            <div class="thumbs"><button type="button" class="zoom thumb" data-img="images/Car_rental_Figma.png" data-title="Car rental staff dashboard designed in Figma"><img src="images/Car_rental_Figma.png" width="1800" height="1280" alt="Car rental staff dashboard designed in Figma" loading="lazy"></button><button type="button" class="zoom thumb" data-img="images/Car_rental_services.png" data-title="Car rental login window"><img src="images/Car_rental_services.png" width="703" height="599" alt="Car rental login window" loading="lazy"></button></div>
+                            <button type="button" class="btn btn-flip">Back to picture</button>
                         </div>
                     </div>
                 </article>
@@ -175,39 +202,78 @@
     </div>
 </section>
 
+<!-- Strengths, each with proof from a project -->
+<section id="strengths" class="dark">
+    <div class="container">
+        <h2>Strengths</h2>
+        <div class="row g-4">
+            <div class="col-md-6 strength"><h3>Leading a team</h3><p>Project manager on two systems, each built by a team of three.</p></div>
+            <div class="col-md-6 strength"><h3>Listening to clients</h3><p>Interviewed a shop owner, then designed the system around how the shop works.</p></div>
+            <div class="col-md-6 strength"><h3>Checking the details</h3><p>All 34 items on the client’s acceptance checklist passed.</p></div>
+            <div class="col-md-6 strength"><h3>Working on my own</h3><p>Designed, built and put a full web system online alone.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- Education, experience and leadership -->
+<section id="education" class="tint">
+    <div class="container">
+        <h2>Education and experience</h2>
+        <div class="row gy-5 gx-lg-5">
+            <div class="col-lg-6">
+                <h3>Education</h3>
+                <ul class="history">
+                    <li><h4>Bachelor of Science in Information Technology</h4><p>University of Mindanao, Main Campus</p><p class="when">August 2024 to present, expected graduation 2028</p></li>
+                    <li><h4>Senior high school, ICT in Computer Programming</h4><p>Philippine Women’s College of Davao</p><p class="when">2021 to 2023</p><p>With honors in Grades 11 and 12. Our study on contact tracing with QR codes won best research project and best research poster for ICT Computer Programming.</p></li>
+                </ul>
+                <h3>Experience</h3>
+                <ul class="history">
+                    <li><h4>On-the-job training, recruiter role</h4><p>VXI Global Holdings, Davao City</p><p class="when">March 2023</p><p>Screened and called applicants, and watched over their application tests.</p></li>
+                </ul>
+            </div>
+            <div class="col-lg-6">
+                <h3>Leadership and organizations</h3>
+                <ul class="history">
+                    <li><h4>Secretary</h4><p>University of Mindanao Esports Arena</p><p class="when">2026 to 2027</p></li>
+                    <li><h4>Member, Creatives team</h4><p>University of Mindanao Enigma</p><p class="when">2025 to 2026</p></li>
+                    <li><h4>Member</h4><p>Junior Blockchain Education Consortium of the Philippines, UM Chapter</p><p class="when">2025 to 2026</p></li>
+                    <li><h4>Elected Secretary</h4><p>Philippine Women’s College of Davao ICT Organization</p><p class="when">2022 to 2023</p></li>
+                </ul>
+            </div>
+        </div>
+        <h3 class="photos-title">Senior high research</h3>
+        <div class="row g-4 photos">
+            <div class="col-md-6"><button type="button" class="zoom" data-img="images/Research_Poster.jpg" data-title="Senior high team beside a research poster on QR code contact tracing"><img src="images/Research_Poster.jpg" width="792" height="528" alt="Senior high team beside a research poster on QR code contact tracing" loading="lazy"></button><h4>Research poster</h4><p>Our study on contact tracing with QR codes</p></div>
+            <div class="col-md-6"><button type="button" class="zoom" data-img="images/Research_Award.jpg" data-title="Receiving a research award with teammates at the 2023 Annual ICT Research Conference"><img src="images/Research_Award.jpg" width="750" height="500" alt="Receiving a research award with teammates at the 2023 Annual ICT Research Conference" loading="lazy"></button><h4>Research award</h4><p>2023 Annual ICT Research Conference, PWC of Davao</p></div>
+        </div>
+        <h3 class="photos-title">Photos from my organizations</h3>
+        <div class="row g-4 photos">
+            <div class="col-md-4"><button type="button" class="zoom" data-img="images/Enigma_Assembly.jpg" data-title="Enigma General Assembly 2025 group photo"><img src="images/Enigma_Assembly.jpg" width="1500" height="753" alt="Enigma General Assembly 2025 group photo" loading="lazy"></button><h4>UM Enigma</h4><p>General Assembly 2025</p></div>
+            <div class="col-md-4"><button type="button" class="zoom" data-img="images/Enigma_Team.jpg" data-title="Four Enigma members at the General Assembly 2025"><img src="images/Enigma_Team.jpg" width="1220" height="915" alt="Four Enigma members at the General Assembly 2025" loading="lazy"></button><h4>UM Enigma</h4><p>With fellow members, 2025</p></div>
+            <div class="col-md-4"><button type="button" class="zoom" data-img="images/Esports_Oath.jpg" data-title="Oath taking of officers at UM Esports Arena"><img src="images/Esports_Oath.jpg" width="1500" height="881" alt="Oath taking of officers at UM Esports Arena" loading="lazy"></button><h4>UM Esports Arena</h4><p>Oath taking of officers, October 24, 2026</p></div>
+        </div>
+    </div>
+</section>
+
 <!-- Certificates: click one to see it larger -->
 <section id="certifications">
     <div class="container">
         <h2>Certificates</h2>
-        <h3 class="sub">Certifications and courses</h3>
         <div class="row g-4">
-            <div class="col-md-4"><button class="cert cert-light" data-img="images/ITS_HTML_CSS.png" data-title="HTML and CSS, Information Technology Specialist"><img src="images/ITS_HTML_CSS.png" alt="HTML and CSS, Information Technology Specialist certificate" loading="lazy"></button><h4>HTML and CSS</h4><p>Information Technology Specialist, Certiport<br>May 18, 2026</p></div>
-            <div class="col-md-4"><button class="cert cert-light" data-img="images/ITS_Databases.png" data-title="Databases, Information Technology Specialist"><img src="images/ITS_Databases.png" alt="Databases, Information Technology Specialist certificate" loading="lazy"></button><h4>Databases</h4><p>Information Technology Specialist, Certiport<br>May 12, 2026</p></div>
-            <div class="col-md-4"><button class="cert cert-light" data-img="images/Python.png" data-title="Python Developer, Sololearn"><img src="images/Python.png" alt="Python Developer, Sololearn certificate" loading="lazy"></button><h4>Python Developer</h4><p>Completed course, Sololearn<br>December 5, 2025</p></div>
+            <div class="col-lg-6"><div class="its"><button type="button" class="cert cert-light" data-img="images/ITS_HTML_CSS.png" data-title="HTML and CSS, Information Technology Specialist certificate"><img src="images/ITS_HTML_CSS.png" width="713" height="560" alt="HTML and CSS, Information Technology Specialist certificate" loading="lazy"></button><div><h3>HTML and CSS</h3><p>Information Technology Specialist, Certiport</p><p>May 18, 2026</p></div></div></div>
+            <div class="col-lg-6"><div class="its"><button type="button" class="cert cert-light" data-img="images/ITS_Databases.png" data-title="Databases, Information Technology Specialist certificate"><img src="images/ITS_Databases.png" width="713" height="560" alt="Databases, Information Technology Specialist certificate" loading="lazy"></button><div><h3>Databases</h3><p>Information Technology Specialist, Certiport</p><p>May 12, 2026</p></div></div></div>
         </div>
-        <h3 class="sub">Workshops I joined at the University of Mindanao</h3>
-        <div class="row g-4">
-            <div class="col-md-4"><button class="cert" data-img="images/html_css_js.jpg" data-title="Intro to HTML, CSS and JavaScript"><img src="images/html_css_js.jpg" alt="Certificate for the HTML, CSS and JavaScript workshop" loading="lazy"></button><h4>Intro to HTML, CSS and JavaScript</h4><p>November 28, 2024</p></div>
-            <div class="col-md-4"><button class="cert" data-img="images/Figma.jpg" data-title="Figma Portfolio Masterclass"><img src="images/Figma.jpg" alt="Certificate for the Figma Portfolio Masterclass" loading="lazy"></button><h4>Figma Portfolio Masterclass</h4><p>November 19, 2024</p></div>
-            <div class="col-md-4"><button class="cert" data-img="images/Python_101.jpg" data-title="Python 101"><img src="images/Python_101.jpg" alt="Certificate for the Python 101 workshop" loading="lazy"></button><h4>Python 101</h4><p>October 1, 2024</p></div>
+        <h3 class="sub">Course and workshops</h3>
+        <div class="row g-4 small-certs">
+            <div class="col-6 col-lg-3"><button type="button" class="cert cert-light" data-img="images/Python.png" data-title="Python Developer certificate"><img src="images/Python.png" width="672" height="476" alt="Python Developer certificate" loading="lazy"></button><h4>Python Developer</h4><p>Sololearn course, December 5, 2025</p></div>
+            <div class="col-6 col-lg-3"><button type="button" class="cert" data-img="images/html_css_js.jpg" data-title="Intro to HTML, CSS and JavaScript certificate"><img src="images/html_css_js.jpg" width="672" height="476" alt="Intro to HTML, CSS and JavaScript certificate" loading="lazy"></button><h4>Intro to HTML, CSS and JavaScript</h4><p>University of Mindanao, November 28, 2024</p></div>
+            <div class="col-6 col-lg-3"><button type="button" class="cert" data-img="images/Figma.jpg" data-title="Figma Portfolio Masterclass certificate"><img src="images/Figma.jpg" width="672" height="476" alt="Figma Portfolio Masterclass certificate" loading="lazy"></button><h4>Figma Portfolio Masterclass</h4><p>University of Mindanao, November 19, 2024</p></div>
+            <div class="col-6 col-lg-3"><button type="button" class="cert" data-img="images/Python_101.jpg" data-title="Python 101 certificate"><img src="images/Python_101.jpg" width="672" height="476" alt="Python 101 certificate" loading="lazy"></button><h4>Python 101</h4><p>University of Mindanao, October 1, 2024</p></div>
         </div>
         <p class="more">Next up: IT Fundamentals, covering computer systems and networking basics.</p>
     </div>
 </section>
 
-<!-- Education -->
-<section id="education" class="tint">
-    <div class="container">
-        <div class="row g-4">
-            <div class="col-md-5"><h2>Education</h2></div>
-            <div class="col-md-7">
-                <h3>Bachelor of Science in Information Technology</h3>
-                <p><strong>University of Mindanao, Main Campus</strong><br>2023 to present</p>
-                <p>Focused on web development, programming fundamentals and information security.</p>
-            </div>
-        </div>
-    </div>
-</section>
 </main>
 
 <!-- Contact -->
@@ -218,11 +284,13 @@
                 <h2>Contact me</h2>
                 <p>Email is the best way to reach me.</p>
                 <ul class="links">
-                    <li><i class="bi bi-envelope-fill" aria-hidden="true"></i><a href="mailto:christina.yute.tech@gmail.com">christina.yute.tech@gmail.com</a></li>
+                    <li><i class="bi bi-envelope-fill" aria-hidden="true"></i><a href="mailto:christina.yute.tech@gmail.com">christina.yute.tech@gmail.com</a><button type="button" class="copy-btn" data-copy="christina.yute.tech@gmail.com" aria-label="Copy email address">Copy</button></li>
                     <li><i class="bi bi-github" aria-hidden="true"></i><a href="https://github.com/christina-xplores">GitHub</a></li>
                     <li><i class="bi bi-linkedin" aria-hidden="true"></i><a href="https://www.linkedin.com/in/christina-yute-4bb65127a/">LinkedIn</a></li>
                     <li><i class="bi bi-facebook" aria-hidden="true"></i><a href="https://www.facebook.com/ChristinaYute.03">Facebook</a></li>
+                    <li><i class="bi bi-discord" aria-hidden="true"></i><span>Discord: tinaa3052</span><button type="button" class="copy-btn" data-copy="tinaa3052" aria-label="Copy Discord username">Copy</button></li>
                 </ul>
+                <p id="copied" aria-live="polite"></p>
             </div>
             <div class="col-md-7">
                 <form id="mailForm">
@@ -262,6 +330,33 @@ document.querySelectorAll('.flip').forEach(card => {
     });
 });
 
+// Underline the menu link of the section being read
+const menuLinks = [...document.querySelectorAll('.nav-link')];
+const markSection = () => {
+    const atEnd = innerHeight + scrollY >= document.body.scrollHeight - 4;
+    const passed = menuLinks.filter(link => document.querySelector(link.hash).getBoundingClientRect().top < innerHeight / 3);
+    const current = atEnd ? menuLinks[menuLinks.length - 1] : passed[passed.length - 1];
+    menuLinks.forEach(link => link.classList.toggle('active', link === current));
+};
+addEventListener('scroll', markSection, { passive: true });
+markSection();
+
+// Show all, team or solo projects
+document.querySelectorAll('.filters button').forEach(button => button.addEventListener('click', () => {
+    document.querySelectorAll('.filters button').forEach(b => b.setAttribute('aria-pressed', b === button));
+    document.querySelectorAll('[data-type]').forEach(card => {
+        card.hidden = button.dataset.show !== 'all' && card.dataset.type !== button.dataset.show;
+    });
+}));
+
+// Copy the email address or Discord username
+document.querySelectorAll('.copy-btn').forEach(button => button.addEventListener('click', async () => {
+    const note = document.getElementById('copied');
+    try { await navigator.clipboard.writeText(button.dataset.copy); note.textContent = 'Copied: ' + button.dataset.copy; }
+    catch { note.textContent = 'Copying is blocked here. Select the text instead.'; }
+    setTimeout(() => note.textContent = '', 4000);
+}));
+
 // Show the clicked certificate or project picture in the large view
 document.querySelectorAll('.cert, .zoom').forEach(button => {
     button.setAttribute('aria-label', 'View larger: ' + button.dataset.title);
@@ -279,6 +374,12 @@ document.querySelectorAll('.nav-link').forEach(link => link.addEventListener('cl
     const menu = document.getElementById('navbarNav');
     if (menu.classList.contains('show')) bootstrap.Collapse.getOrCreateInstance(menu).hide();
 }));
+
+// Close the phone menu when the page behind it is tapped
+document.addEventListener('click', event => {
+    const menu = document.getElementById('navbarNav');
+    if (menu.classList.contains('show') && !event.target.closest('.navbar')) bootstrap.Collapse.getOrCreateInstance(menu).hide();
+});
 
 // Open the visitor's email app with the message filled in
 document.getElementById('mailForm').addEventListener('submit', event => {
