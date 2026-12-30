@@ -111,8 +111,6 @@ section { padding: clamp(48px, 7vw, 88px) 0; }
 .reason h4 { margin: 0 0 8px; }
 .reason p { margin: 0; }
 
-/* Strengths */
-
 /* Education and experience */
 .history { list-style: none; margin: 18px 0 0; padding: 0; }
 .history + h3 { margin-top: 36px; }
@@ -203,15 +201,14 @@ footer { background: var(--navy); color: #fff; padding: clamp(48px, 7vw, 88px) 0
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .flip-inner { transition: none; } .screen, .cursor { animation: none; } }
 
-/* Cards used for skills, strengths and certificates */
+/* Cards used for skills and certificates */
 .card-box { height: 100%; padding: 26px; border-radius: 14px; background: #fff; }
 .card-box h3, .card-box h4 { margin: 18px 0 8px; }
 .card-box p { margin: 0; }
+#skills .card-box { color: var(--navy); }
 .card-box .art { max-width: none; margin: 0; }
 .card-box .cert img { aspect-ratio: 10 / 7; object-fit: contain; background: #10141f; }
 .card-box .cert-light img { background: #fff; }
-.strength { background: #0E3358; }
-.strength h3 { margin-top: 0; color: var(--sky); }
 
 /* Slideshows */
 .track { position: relative; list-style: none; margin: 0; padding: 0; display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
@@ -255,10 +252,10 @@ footer { background: var(--navy); color: #fff; padding: clamp(48px, 7vw, 88px) 0
 }
 /* Tablets: picture on the left, words on the right */
 @media (min-width: 600px) and (max-width: 991.98px) {
-    .card-box:not(.strength) { display: grid; grid-template-columns: 38% 1fr; grid-template-rows: 1fr auto auto 1fr; column-gap: 26px; }
-    .card-box:not(.strength) > :first-child { grid-row: 1 / -1; align-self: center; }
-    .card-box:not(.strength) > h3, .card-box:not(.strength) > h4 { grid-area: 2 / 2; margin-top: 0; }
-    .card-box:not(.strength) > p { grid-area: 3 / 2; }
+    .card-box { display: grid; grid-template-columns: 38% 1fr; grid-template-rows: 1fr auto auto 1fr; column-gap: 26px; }
+    .card-box > :first-child { grid-row: 1 / -1; align-self: center; }
+    .card-box > h3, .card-box > h4 { grid-area: 2 / 2; margin-top: 0; }
+    .card-box > p { grid-area: 3 / 2; }
 }
 @media (max-width: 575.98px) {
     .container { padding-inline: 20px; }
