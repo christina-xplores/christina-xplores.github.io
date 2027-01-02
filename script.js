@@ -36,11 +36,13 @@ document.querySelectorAll('#projects .filters button').forEach(button => button.
     document.querySelector('.more-projects').classList.toggle('two', button.dataset.show === 'solo');
 }));
 
-// Show all, university or senior high photos
+// Show all activities, university photos, senior high photos or events
 document.querySelectorAll('#activities .filters button').forEach(button => button.addEventListener('click', () => {
     const show = button.dataset.show;
     document.querySelectorAll('#activities .filters button').forEach(b => b.setAttribute('aria-pressed', b === button));
     document.querySelectorAll('.gallery > li').forEach(photo => photo.hidden = show !== 'all' && photo.dataset.group !== show);
+    document.querySelector('.gallery').hidden = show === 'events';
+    document.querySelector('.events').hidden = show !== 'all' && show !== 'events';
 }));
 
 // Copy the email address or Discord username

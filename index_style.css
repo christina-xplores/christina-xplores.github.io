@@ -280,6 +280,7 @@ footer { background: var(--navy); color: #fff; padding: clamp(48px, 7vw, 88px) 0
 .gallery { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .gallery > li { aspect-ratio: 5 / 3; border-radius: 20px; overflow: hidden; }
 .gallery .zoom { position: relative; height: 100%; }
+.gallery[hidden] + .events .sub { margin-top: 0; }
 .gallery img { object-fit: cover; transition: transform .4s; }
 .gallery .zoom:hover img { transform: scale(1.04); }
 .gallery .zoom:focus-visible { outline-offset: -4px; }
